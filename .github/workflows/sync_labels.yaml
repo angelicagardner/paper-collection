@@ -4,42 +4,43 @@ on:
   pull_request:
     types: [opened, reopened]
 
+permissions:
+  issues: read
+  pull-requests: write
+
 jobs:
   sync-labels:
     if: github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-
+      # Pinned to a commit instead of a tag, because tags can be moved.
       - name: Sync Labels
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
             const prBody = context.payload.pull_request.body;
             const issueMatch = prBody ? prBody.match(/#(\d+)/) : null;
 
-            if (issueMatch) {
-              const issue_number = issueMatch[1];
-              const issue = await github.issues.get({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: issue_number,
-              });
-              const labels = issue.data.labels.map(label => label.name);
-
-              await github.issues.addLabels({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: context.issue.number,
-                labels: labels
-              });
-            } else {
+            if (!issueMatch) {
               console.log('No associated issue number found in the PR description.');
+              return;
             }
 
-      - name: Random RickRoll
-        uses: TejasvOnly/random-rickroll@v1.0
-        with:
-          percentage: 25
+            const issue = await github.rest.issues.get({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: Number(issueMatch[1]),
+            });
+            const labels = issue.data.labels.map(label => label.name);
+
+            if (labels.length === 0) {
+              console.log('The issue has no labels to copy.');
+              return;
+             }
+
+            await github.rest.issues.addLabels({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              labels: labels,
+            });
