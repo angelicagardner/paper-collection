@@ -1,7 +1,6 @@
 name: Add paper to collection
 description: Track a research paper to read
 title: "[Title]"
-assignees: []
 body:
   - type: input
     id: authors
@@ -18,6 +17,34 @@ body:
       label: Link
       description: URL to the paper (arXiv, publisher, etc.)
       placeholder: https://...
+    validations:
+      required: true
+
+  - type: input
+    id: year
+    attributes:
+      label: Year
+      placeholder: "2026"
+    validations:
+      required: true
+
+  - type: input
+    id: venue
+    attributes:
+      label: Venue
+      description: The conference, journal or publisher
+      placeholder: e.g., CCS, ICSE, IEEE Access, arXiv
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: Why read this?
+      description: One or two sentences. If this is hard to answer, the paper may not belong here.
+      placeholder: >
+        Which question does it touch, what do I hope to learn,
+        or which paper led me here?
     validations:
       required: true
 

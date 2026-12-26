@@ -19,47 +19,49 @@ Each summary file follows the structure of `papers/_example.md`.
 
 ### Adding a New Paper
 
-1. **Open Issues**: Interesting papers yet to be read appear as open issues following a template.
-2. **After Reading**: Summarize the paper in a new Markdown file in the /papers directory (on the dev branch).
-3. **Open a Pull Request**: Reference the issue using #issue_number. A GitHub Action syncs the issue labels (publisher, year, research type, etc.) to the PR.
+1. **Open Issues**: Interesting papers yet to be read appear as open issues following a template. Issues are for papers only.
+2. **After Reading**: Write a note in the `/papers` directory (on the dev branch).
+   - **Quick note** (`papers/_example-quick.md`): claim, doubt, and so what. This is the default.
+   - **Full note** (`papers/_example.md`): for papers that are central to one of my questions.
+3. **Open a Pull Request**: Reference the issue using #issue_number. A GitHub Action copies the issue labels to the PR.
 4. **GitHub Actions**: When merged, a workflow regenerates the website index automatically.
+
+Proposals and specifications (such as OTEPs or in-toto enhancements) don't get their own issues. They are linked from the paper they relate to, under *In practice*.
 
 ## Label System
 
-The repository uses labels to categorize papers consistently:
+Labels are for finding and prioritising papers. Year and venue are fields in the issue and the note, not labels.
 
-### 1. Research Type 🟦
+### 1. Topic 🟥
 
-Indicates what kind of scientific contribution the paper makes.
+What the paper is about. One to three per paper.
 
-| Type	| Description |	Example Keywords |
-| --- | --- | --- | 
-| Theoretical	| Develops models, frameworks, or formal proofs without direct experimentation.	| Algorithms, models, formal methods |
-| Empirical / Case Study | Based on observation, measurement, experimentation, or data collection. | Case study, benchmark, survey, measurement |
-| Design / Tool	| Proposes a new system, method, or tool and demonstrates or evaluates it. | Architecture, prototype, implementation |
-| Conceptual / Position |	Introduces new ideas or perspectives; may argue a viewpoint without empirical data.	| Vision paper, manifesto |
-| Survey / Review	| Synthesizes and compares existing research on a topic. | Literature review, mapping study |
+e.g. `observability` · `tracing` · `monitoring` · `logging` · `reliability` · `security` · `supply chain` · `ci/cd` · `distributed systems` · `cloud native` · `storage systems` · `generative AI`, ...
 
 ### 2. Item Type 🟩
 
-Describes how and where the paper was published.
+How and where the paper was published, and so how much checking it has been through. One per paper.
 
-| Type | Description | 
+| Type | Description |
 | --- | --- |
 | Journal Article | Peer-reviewed research published in a scientific journal. |
 | Conference Paper | Peer-reviewed research presented at a scientific conference. |
 | Workshop Paper | Preliminary or specialized research, usually shorter than a conference paper. |
-| Preprint / Technical Report	| Research not yet peer-reviewed, often shared on arXiv or ResearchGate. |
-| White Paper / Industry Report |	Practitioner-oriented document outlining applied research or a technology proposal. |
+| Preprint / Technical Report | Research not yet peer-reviewed, often shared on arXiv or ResearchGate. |
+| White Paper / Industry Report | Practitioner-oriented document outlining applied research or a technology proposal. |
 | Thesis / Dissertation	| Academic research submitted for a degree. |
 
-### 3. Publisher 🟪 and Year 🟨
+### 3. Research Type 🟦
 
-Used for filtering or sorting papers by publication context e.g., ACM, IEEE, Springer, arXiv.
+What kind of contribution it makes, and so which question to ask when reviewing it. One per paper.
 
-### 4. Domain & Topic Labels 🟥
-
-These describe the content of the paper e.g., observability, monitoring, cloud native, scalability, telecom.
+| Type | Description | Question to ask |
+| --- | --- | --- |
+| Theoretical | Models, frameworks or formal proofs without direct experimentation | Do the assumptions hold in real systems? |
+| Empirical / Case Study | Observation, measurement, experimentation or data collection | Who or what was measured, and does it generalise? |
+| Design / Tool | Proposes a new system, method or tool and evaluates it | Is it compared fairly with the alternatives? |
+| Conceptual / Position | Argues a viewpoint or introduces an idea without empirical data | What evidence would change this view? |
+| Survey / Review | Synthesizes and compares existing research | What was left out, and which gaps are still open? |
 
 ## Disclaimer
 
